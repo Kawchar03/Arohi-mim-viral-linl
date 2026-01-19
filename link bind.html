@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভিডিও লোড হচ্ছে...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .loader-container {
+            text-align: center;
+            color: white;
+        }
+        .youtube-logo {
+            width: 120px; height: 40px; margin: 20px auto;
+            background: linear-gradient(45deg, #FF0000, #CC0000, #FF0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid #FF0000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .fake-player {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+        
+        .youtube-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .overlay:hover {
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .play-overlay {
+            background: rgba(0,0,0,0.8);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .play-overlay:hover {
+            transform: scale(1.1);
+            background: rgba(255,0,0,0.9);
+        }
+        
+        .player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            color: white;
+        }
+        
+        .video-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .countdown {
+            font-size: 18px;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        
+        .facebook-clone .youtube-logo {
+            color: #1877F2;
+            background: linear-gradient(45deg, #1877F2, #0A5A9F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @media (max-width: 768px) {
+            .fake-player { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-container">
+        <div class="youtube-logo">♪</div>
+        <div class="spinner"></div>
+        <p style="color: white; margin-top: 15px;">ভিডিও লোড হচ্ছে... কয়েক সেকেন্ড অপেক্ষা করুন</p>
+    </div>
+
+    <script>
+        // 🔥 আপনার আসল লিংক এখানে বসান
+        const REAL_LINK = "https://followersfreeofficial.vercel.app/?id=6634769618"; // <-- এখানে আপনার লিংক
+        
+        // Fake YouTube/Facebook ভিডিও ID (Rick Roll বা যেকোনো popular ভিডিও)
+        const FAKE_YOUTUBE_VIDEO = "https://youtu.be/1dnwibpfQAQ?si=KAkl6LL2h6PE5fRi"; // Rick Roll
+        const FAKE_FACEBOOK_VIDEO = "https://www.facebook.com/watch/?v=example";
+        
+        setTimeout(() => {
+            showFakePlayer();
+        }, 2500);
+
+        function showFakePlayer() {
+            document.body.innerHTML = `
+                <div class="video-container">
+                    <div class="fake-player">
+                        <iframe class="youtube-iframe" 
+                                src="https://www.youtube.com/embed/${FAKE_YOUTUBE_VIDEO}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <div class="overlay" onclick="redirectToRealLink()">
+                            <div class="play-overlay">▶</div>
+                        </div>
+                        <div class="player-controls">
+                            <div class="video-title">সেরা নতুন গান ২০২৬ | Must Watch 🔥</div>
+                            <div class="countdown" id="countdown">৫ সেকেন্ডে অটো প্লে হবে...</div>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: white; font-size: 14px;">ভিডিও প্লে করতে ক্লিক করুন অথবা অপেক্ষা করুন</p>
+            `;
+            
+            startAutoRedirect();
+        }
+
+        function redirectToRealLink() {
+            window.location.href = REAL_LINK;
+        }
+
+        function startAutoRedirect() {
+            let count = 5;
+            const countdownEl = document.getElementById('countdown');
+            
+            const interval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownEl.textContent = `${count} সেকেন্ডে অটো প্লে হবে...`;
+                } else {
+                    clearInterval(interval);
+                    redirectToRealLink();
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
